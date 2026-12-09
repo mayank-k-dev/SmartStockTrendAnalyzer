@@ -36,6 +36,40 @@
    - Organizes all features into 4 tabs: **Single Stock Analysis**, **Stock Comparison**, **Portfolio Simulator**, and **Saved Data and Reports**, supporting Live Yahoo Finance, Saved CSV files, SQLite storage, and Deterministic Sample Data.
 
 ---
+## System Architecture
+
+The following diagram illustrates the complete workflow of the Smart Stock Trend Analyzer, from historical stock data acquisition to analytics, visualization, portfolio simulation, and report generation.
+
+flowchart TD
+    A[User] --> B[Streamlit Frontend]
+    B --> C{Select Data Source}
+    C --> D[Yahoo Finance]
+    C --> E[Saved CSV Files]
+    C --> F[SQLite Database]
+    C --> G[Deterministic Sample Data]
+    D --> H[Stock Data Fetcher]
+    E --> I[Data Preprocessor]
+    F --> I
+    G --> I
+    H --> I
+    I --> J[Stock Analytics]
+    J --> K[Daily Returns]
+    J --> L[SMA 20 / SMA 50]
+    J --> M[Rolling Volatility]
+    J --> N[Cumulative Returns]
+    K --> O[Trend Classifier]
+    L --> O
+    M --> O
+    N --> O
+    O --> P[Stock Visualization]
+    P --> Q[Stock Comparison]
+    P --> R[Portfolio Simulator]
+    P --> S[Analytics Dashboard]
+    Q --> T[SQLite Storage]
+    R --> T
+    S --> T
+    T --> U[Reports and Data Export]
+    U --> V[CSV / TXT / Markdown]
 
 ## Project Structure
 
