@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--text-primary);
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200, 164, 100, 0.08), transparent 65%),
+    var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Editorial metallic champagne-gold text accent */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f6e7c8 0%, #c8a464 52%, #9a763f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle architectural grid texture */
+.bg-fintech-grid {
+  background-image:
+    linear-gradient(to right, rgba(234, 213, 173, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 213, 173, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Glass surface panel with hairline metallic border */
+.panel-obsidian {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 25, 33, 0.86) 0%,
+    rgba(13, 15, 20, 0.92) 100%
+  );
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 164, 100, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 164, 100, 0.45);
+}

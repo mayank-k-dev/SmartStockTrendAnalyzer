@@ -57,8 +57,44 @@ SmartStockTrendAnalyzer/
 │   ├── storage.py                  # Phase 6: SQLite persistence & CSV export
 │   ├── report_generator.py         # Phase 6: Markdown & plain-text reports
 │   └── ui_service.py               # Phase 7: Reusable Streamlit service helpers
+├── backend/                        # 2.0 Stage 1 & Stage 7: FastAPI REST backend wrapping src/
+│   ├── .env.example                # Backend production environment template
+│   ├── main.py                     # FastAPI app, domain error handlers & CORS configuration
+│   ├── config.py                   # Backend settings, CORS, DB & data dir overrides
+│   ├── schemas.py                  # Pydantic request/response models
+│   ├── requirements.txt            # Backend dependencies
+│   ├── routers/
+│   │   ├── health.py               # GET /api/health
+│   │   ├── stocks.py               # GET /api/stocks
+│   │   ├── analysis.py             # POST /api/analysis
+│   │   ├── comparison.py           # POST /api/comparison
+│   │   ├── portfolio.py            # POST /api/portfolio
+│   │   ├── storage.py              # /api/storage/* (SQLite save/load/export)
+│   │   ├── csv_routes.py           # /api/csv/* (upload preview/analyze & CSV export)
+│   │   └── reports.py              # /api/reports/* (Markdown & plain-text reports)
+│   └── services/
+│       ├── engine.py               # Bridge to Phase 1-6 Python analytics modules
+│       └── workflows.py            # Shared workflow helpers for storage, CSV & reports
+├── frontend/                       # 2.0 Stages 1-8: Next.js + TS + Tailwind + GSAP/Framer/Three.js + Charts
+│   ├── .env.example                # Frontend environment variable template
+│   ├── app/
+│   │   ├── layout.tsx              # Root layout & Reduced Motion provider
+│   │   ├── page.tsx                # Cinematic landing page (Hero + 5 storytelling sections + CTA)
+│   │   ├── globals.css             # Tailwind CSS & metallic obsidian/gold design system
+│   │   └── dashboard/page.tsx      # Complete 7-section interactive Financial Dashboard
+│   ├── components/
+│   │   ├── charts/                 # TradingView Lightweight Charts components
+│   │   └── dashboard/              # Overview, Single Stock, Comparison, Portfolio, Saved Data, Reports, Settings
+│   ├── sections/                   # Cinematic landing sections
+│   ├── animations/                 # GSAP ScrollTrigger & Framer Motion variants
+│   ├── hooks/                      # useReducedMotionPref, useScrollState, useBackendHealth
+│   ├── lib/                        # api.ts, formatters.ts & navigation.ts
+│   ├── types/                      # Shared dashboard TypeScript interfaces
+│   ├── tests/                      # Frontend unit & API client tests (node --test)
+│   └── styles/                     # tokens.css design tokens
 ├── data/
 │   └── stock_data/                 # Saved historical CSV datasets (e.g., RELIANCE_NS_10y.csv)
+├── DEPLOYMENT.md                   # Production deployment guide (Vercel + Persistent SQLite FastAPI)
 └── tests/
     ├── test_data_fetcher.py        # Phase 1 tests
     ├── test_data_preprocessor.py   # Phase 2 preprocessing tests
@@ -68,8 +104,55 @@ SmartStockTrendAnalyzer/
     ├── test_portfolio_simulator.py # Phase 5 portfolio simulation tests
     ├── test_storage.py             # Phase 6 SQLite & CSV export tests
     ├── test_report_generator.py    # Phase 6 report tests
-    └── test_streamlit_ui.py        # Phase 7 UI service & Streamlit AppTest tests
+    ├── test_streamlit_ui.py        # Phase 7 UI service & Streamlit AppTest tests
+    ├── test_backend_api.py         # 2.0 Stage 1 FastAPI endpoint & CORS tests
+    └── test_backend_workflows.py   # 2.0 Stages 4-7 full-stack workflow endpoint tests
 ```
+
+---
+
+## Smart Stock Trend Analyzer 2.0 Architecture (Stages 1–8)
+
+In addition to the complete Phases 1–7 Streamlit and CLI application, version 2.0 provides a full decoupled financial analytics platform:
+- **Backend (`backend/`)**: Python FastAPI (`fastapi`, `uvicorn`, `pydantic`, `python-multipart`) exposing existing `src/` modules over REST (`/api/health`, `/api/stocks`, `/api/analysis`, `/api/comparison`, `/api/portfolio`, `/api/storage/*`, `/api/csv/*`, `/api/reports/*`) with configurable CORS (`BACKEND_CORS_ORIGINS`) and persistent SQLite path (`BACKEND_DB_PATH`). Zero calculations are duplicated outside `src/`.
+- **Frontend (`frontend/`)**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, GSAP + ScrollTrigger (scroll storytelling & parallax), Framer Motion (UI transitions & responsive drawer), Three.js (lightweight WebGL hero backdrop with fallback), Lucide icons, and lazy-loaded TradingView `lightweight-charts` across 7 interactive dashboard sections: **Overview**, **Stock Analysis**, **Stock Comparison**, **Portfolio Simulator**, **Saved Data & CSV Upload**, **Reports**, and **Settings**.
+
+### 2.0 Setup & Running Both Servers
+
+1. **Backend installation** (inside existing `.venv`):
+   ```powershell
+   .\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+   ```
+
+2. **Frontend installation**:
+   ```powershell
+   cd frontend
+   npm install
+   ```
+
+3. **Environment configuration**:
+   - Copy `frontend\.env.example` to `frontend\.env.local`:
+     ```env
+     NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+     ```
+   - Optional backend environment variables (see `backend\.env.example`):
+     `BACKEND_CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000`
+     `BACKEND_DB_PATH=./data/smart_stock_analyzer.db`
+
+4. **Start both servers** (in two separate terminals from project root):
+   - **Terminal 1 — FastAPI Backend**:
+     ```powershell
+     .\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --port 8000
+     ```
+   - **Terminal 2 — Next.js Frontend**:
+     ```powershell
+     cd frontend
+     npm run dev
+     ```
+   - Open `http://localhost:3000` for the cinematic landing page and `http://localhost:3000/dashboard` for the interactive 7-tab financial analytics dashboard.
+
+5. **Deployment Preparation**:
+   - See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel (Next.js) + FastAPI persistent-volume hosting setup, CORS configuration, and SQLite persistence guidelines.
 
 ---
 
@@ -129,10 +212,20 @@ All Phases 1–6 CLI workflows remain available via `cli.py` (or `python app.py 
 
 ## Running Automated Tests
 
-Run the full offline test suite (all Phases 1–7, no live internet required):
+Run all Python tests (Phases 1–7 + FastAPI Backend 2.0 tests, offline):
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Run frontend static checks, unit tests, & production build:
+
+```powershell
+cd frontend
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
 ```
 
 ---

@@ -24,6 +24,9 @@ htmlcov/
 # Secrets, environment variables, and credentials
 .env
 .env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
 .streamlit/secrets.toml
 *.pem
 *.key
@@ -44,3 +47,11 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Next.js frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/.env.*.local
+frontend/tsconfig.tsbuildinfo
