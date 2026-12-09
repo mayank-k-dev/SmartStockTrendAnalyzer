@@ -40,37 +40,47 @@
 
 The following diagram illustrates the complete workflow of the Smart Stock Trend Analyzer, from historical stock data acquisition to analytics, visualization, portfolio simulation, and report generation.
 
+```mermaid
 flowchart TD
-    A[User] --> B[Streamlit Frontend]
-    B --> C{Select Data Source}
+    A([User]) --> B[Streamlit Application]
+
+    B --> C{Data Source}
+
     C --> D[Yahoo Finance]
     C --> E[Saved CSV Files]
     C --> F[SQLite Database]
-    C --> G[Deterministic Sample Data]
+    C --> G[Sample Data]
+
     D --> H[Stock Data Fetcher]
     E --> I[Data Preprocessor]
     F --> I
     G --> I
     H --> I
-    I --> J[Stock Analytics]
-    J --> K[Daily Returns]
-    J --> L[SMA 20 / SMA 50]
-    J --> M[Rolling Volatility]
-    J --> N[Cumulative Returns]
-    K --> O[Trend Classifier]
-    L --> O
-    M --> O
-    N --> O
-    O --> P[Stock Visualization]
-    P --> Q[Stock Comparison]
-    P --> R[Portfolio Simulator]
-    P --> S[Analytics Dashboard]
-    Q --> T[SQLite Storage]
-    R --> T
-    S --> T
-    T --> U[Reports and Data Export]
-    U --> V[CSV / TXT / Markdown]
 
+    I --> J[Stock Analytics]
+
+    J --> K[Returns and Cumulative Returns]
+    J --> L[SMA 20 and SMA 50]
+    J --> M[Rolling Volatility]
+
+    K --> N[Trend Classifier]
+    L --> N
+    M --> N
+
+    N --> O[Stock Visualization]
+
+    O --> P[Stock Comparison]
+    O --> Q[Portfolio Simulator]
+    O --> R[Analytics Dashboard]
+
+    P --> S[(SQLite Storage)]
+    Q --> S
+    R --> S
+
+    S --> T[Report Generation]
+    T --> U[CSV Export]
+    T --> V[TXT and Markdown Reports]
+```
 ## Project Structure
 
 ```text
@@ -129,6 +139,12 @@ SmartStockTrendAnalyzer/
 ---
 
 ## Launching the Application
+
+### Live Demo
+
+Access the deployed application here:
+
+[Smart Stock Trend Analyzer](https://smart-stock-trend-analyzer.streamlit.app/)
 
 ### 1. Streamlit Web UI (Recommended)
 
