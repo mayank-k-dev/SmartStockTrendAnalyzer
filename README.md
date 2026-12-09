@@ -1,6 +1,7 @@
 # Smart Stock Trend Analyzer
 
 **An Explainable Stock Market Analytics and Portfolio Simulation System**
+🚀 **Live Demo:** https://smart-stock-trend-analyzer.streamlit.app/
 
 > **Educational Disclaimer:** This application is built strictly for educational and historical data analysis purposes. It does **not** provide financial or investment advice, does **not** connect to real trading or brokerage systems, and does **not** use machine learning or claim to predict future stock prices.
 
